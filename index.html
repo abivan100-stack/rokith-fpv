@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500..600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261121p">
+  <link rel="stylesheet" href="styles.css?v=20261121r">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -34,9 +34,10 @@
         <a href="#about"><span class="n" aria-hidden="true">01</span>About</a>
         <a href="#fleet"><span class="n" aria-hidden="true">02</span>Fleet</a>
         <a href="#projects"><span class="n" aria-hidden="true">03</span>Projects</a>
-        <a href="#results"><span class="n" aria-hidden="true">04</span>Results</a>
-        <a href="#skills"><span class="n" aria-hidden="true">05</span>Skills</a>
-        <a href="#contact"><span class="n" aria-hidden="true">06</span>Contact</a>
+        <a href="#skypro"><span class="n" aria-hidden="true">04</span>Skypro</a>
+        <a href="#results"><span class="n" aria-hidden="true">05</span>Results</a>
+        <a href="#skills"><span class="n" aria-hidden="true">06</span>Skills</a>
+        <a href="#contact"><span class="n" aria-hidden="true">07</span>Contact</a>
       </nav>
     </div>
   </header>
@@ -75,7 +76,7 @@
     <!-- ───────────── ABOUT ───────────── -->
     <section class="section" id="about" data-wp="01">
       <header class="sec-head">
-        <p class="sec-no"><span class="n">01<span class="of" aria-hidden="true">/06</span></span>About</p>
+        <p class="sec-no"><span class="n">01<span class="of" aria-hidden="true">/07</span></span>About</p>
         <h2>Left out of his first competition. On the podium fourteen times since.</h2>
       </header>
       <div class="about-grid">
@@ -102,7 +103,7 @@
     <!-- ───────────── FLEET ───────────── -->
     <section class="section fleet" id="fleet" data-wp="02">
       <header class="sec-head">
-        <p class="sec-no"><span class="n">02<span class="of" aria-hidden="true">/06</span></span>Fleet</p>
+        <p class="sec-no"><span class="n">02<span class="of" aria-hidden="true">/07</span></span>Fleet</p>
         <h2>Five aircraft. Every one built and tuned by hand.</h2>
       </header>
 
@@ -178,7 +179,7 @@
     <!-- ───────────── PROJECTS ───────────── -->
     <section class="section" id="projects" data-wp="03">
       <header class="sec-head">
-        <p class="sec-no"><span class="n">03<span class="of" aria-hidden="true">/06</span></span>Projects</p>
+        <p class="sec-no"><span class="n">03<span class="of" aria-hidden="true">/07</span></span>Projects</p>
         <h2>Drones that do a job.</h2>
       </header>
 
@@ -331,10 +332,108 @@
       </ol>
     </section>
 
+    <!-- ───────────── SKYPRO ─────────────
+         One self-contained dark band (sky-* classes). The section re-points the colour tokens, so shared parts
+         (buttons, kicker, line art) render light-on-ink. The drawings are built in script.js with the same engine
+         as the hangar. data-skypro-email is the one place to change Skypro's contact address (the mailto below
+         is the no-JS fallback; script.js rewrites it from this attribute). -->
+    <section class="section sky" id="skypro" data-wp="04" data-skypro-email="rokithkumaar742@gmail.com">
+      <div class="sky-hero">
+        <header class="sec-head sky-head">
+          <p class="sec-no"><span class="n">04<span class="of" aria-hidden="true">/07</span></span>Skypro</p>
+          <p class="sky-mark" id="sky-mark"><span class="sky-mark-a">Skypro</span> <span class="sky-mark-b">Hi Technologies</span></p>
+          <h2>We make things fly.</h2>
+          <p class="lede">A drone technology venture focused on FPV systems, customized UAV development, drone components and innovative aerial technology solutions.</p>
+          <div class="cta">
+            <a class="btn primary" href="#skypro-about">Explore Skypro</a>
+            <a class="btn" href="#skypro-agrifly">View our work</a>
+          </div>
+        </header>
+        <figure class="sky-fig sky-hero-fig">
+          <div class="sky-photo-wrap"><img class="sky-photo sky-par" src="assets/skypro/hero.webp" width="1400" height="788" alt="An FPV racing quad with a mounted action camera resting on gravel" decoding="async"></div>
+          <figcaption class="mono-label"><span>Fig. A</span><span>FPV racing quad</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="sky-about reveal" id="skypro-about">
+        <div class="sky-about-text">
+          <h3>Beyond Flying. Into Engineering.</h3>
+          <p>Skypro Hi Technologies is a drone technology venture driven by an interest in unmanned aerial systems, FPV technology and practical engineering.</p>
+          <p>From customized FPV drone builds and component solutions to exploring next-generation UAV applications, Skypro focuses on bringing technical ideas into real-world applications.</p>
+        </div>
+        <figure class="sky-fig sky-about-fig">
+          <div class="sky-photo-wrap"><img class="sky-photo sky-par" src="assets/skypro/about.webp" width="1200" height="900" alt="Close-up of an FPV drone's wired flight-controller stack, video transmitter and motors" loading="lazy" decoding="async"></div>
+          <figcaption class="mono-label"><span>Fig. B</span><span>Flight stack, wired</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="sky-do">
+        <h3 class="sky-sub">What we do</h3>
+        <ul class="sky-cards">
+          <li class="sky-card reveal"><span class="sky-media"><img class="sky-photo" src="assets/skypro/fpv.webp" width="800" height="800" alt="An FPV racing drone with an action camera on a dark background" loading="lazy" decoding="async"></span><h4>FPV Systems</h4><p>FPV drone components, systems and customized builds.</p></li>
+          <li class="sky-card reveal"><span class="sky-media"><img class="sky-photo" src="assets/skypro/custom.webp" width="800" height="534" alt="Hands soldering wires on an electronics build" loading="lazy" decoding="async"></span><h4>Custom Drone Development</h4><p>Custom-designed drone platforms and engineering solutions.</p></li>
+          <li class="sky-card reveal"><span class="sky-media"><img class="sky-photo" src="assets/skypro/parts.webp" width="800" height="634" alt="A drone power distribution board held by test clips" loading="lazy" decoding="async"></span><h4>Components &amp; Supply</h4><p>Drone components, technical sourcing and B2B supply.</p></li>
+          <li class="sky-card reveal"><span class="sky-media"><img class="sky-photo" src="assets/skypro/innovation.webp" width="800" height="450" alt="An agricultural drone spraying a green crop field" loading="lazy" decoding="async"></span><h4>UAV Innovation</h4><p>Exploring agricultural, IoT and intelligent aerial applications.</p></li>
+        </ul>
+      </div>
+
+      <article class="sky-feature reveal" id="skypro-agrifly" aria-labelledby="sky-agrifly-h">
+        <figure class="sky-feature-photo"><img class="sky-photo" src="assets/skypro/agrifly.webp" width="1600" height="900" alt="An agricultural drone flying low over rows of green crops" loading="lazy" decoding="async"></figure>
+        <div class="sky-feature-head">
+          <p class="mono-label">Featured project</p>
+          <h3 id="sky-agrifly-h">Agrifly</h3>
+          <p class="sky-tag">Intelligent Agriculture Through UAV Technology.</p>
+          <p>Agrifly is an agriculture-focused technology initiative combining UAV platforms, IoT sensing, aerial imaging and AI-driven agricultural insights.</p>
+          <a class="btn" href="#agrifly">View project</a>
+        </div>
+        <div class="sky-status">
+          <div class="sky-group" data-status="built">
+            <h4><span class="sky-dot" aria-hidden="true"></span>Built (prototype)</h4>
+            <ul><li>UAV-based agricultural monitoring</li><li>Multispectral imaging</li><li>NDVI-based vegetation analysis</li><li>IoT environmental monitoring</li><li>Live web dashboard</li></ul>
+          </div>
+          <div class="sky-group" data-status="research">
+            <h4><span class="sky-dot" aria-hidden="true"></span>Ongoing research</h4>
+            <ul><li>RGB imaging</li><li>AI-assisted crop analysis</li></ul>
+          </div>
+          <div class="sky-group" data-status="concept">
+            <h4><span class="sky-dot" aria-hidden="true"></span>Future concept</h4>
+            <ul><li>Agricultural data insights</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <div class="sky-role reveal">
+        <div class="sky-role-text">
+          <p class="mono-label">My role</p>
+          <h3>Building Beyond the Blueprint.</h3>
+          <p>As part of Skypro Hi Technologies, I have been involved in exploring and developing drone technology solutions, working across technical development, product concepts and business initiatives.</p>
+        </div>
+        <ol class="sky-contrib">
+          <li>FPV drone design and customization</li>
+          <li>Hardware selection and electronics integration</li>
+          <li>UAV prototyping and development</li>
+          <li>Product research and technical sourcing</li>
+          <li>Project development and business strategy</li>
+          <li>Agriculture-focused drone innovation</li>
+        </ol>
+      </div>
+
+      <div class="sky-contact reveal">
+        <div>
+          <h3>Have an Idea? Let&rsquo;s Build It.</h3>
+          <p>For drone technology, custom builds, component requirements and collaboration.</p>
+        </div>
+        <div class="cta">
+          <a class="btn primary" id="sky-mail" href="mailto:rokithkumaar742@gmail.com?subject=Skypro%20enquiry&amp;body=Hi%20Rokith%2C%0D%0A%0D%0AWho%20I%20am%3A%0D%0AWhat%20I%20would%20like%20to%20build%20or%20discuss%3A%0D%0A%0D%0ABest%2C%0D%0A" data-compose data-code="Skypro" data-title="Skypro enquiry">Contact Skypro</a>
+          <a class="btn" href="https://www.linkedin.com/in/rokith-kumaar-42295a380/" target="_blank" rel="noopener">Connect with me<span class="sr-only"> (opens in new tab)</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- ───────────── RESULTS ───────────── -->
-    <section class="section" id="results" data-wp="04">
+    <section class="section" id="results" data-wp="05">
       <header class="sec-head">
-        <p class="sec-no"><span class="n">04<span class="of" aria-hidden="true">/06</span></span>Results</p>
+        <p class="sec-no"><span class="n">05<span class="of" aria-hidden="true">/07</span></span>Results</p>
         <h2>Eleven competitions. Fourteen podiums.</h2>
       </header>
 
@@ -448,9 +547,9 @@
     </section>
 
     <!-- ───────────── SKILLS ───────────── -->
-    <section class="section" id="skills" data-wp="05">
+    <section class="section" id="skills" data-wp="06">
       <header class="sec-head">
-        <p class="sec-no"><span class="n">05<span class="of" aria-hidden="true">/06</span></span>Skills</p>
+        <p class="sec-no"><span class="n">06<span class="of" aria-hidden="true">/07</span></span>Skills</p>
         <h2>From a CAD file to a tuned aircraft.</h2>
         <p class="lede">Four stages, in build order. Each one points to where the skills were used: an aircraft, a project or a result.</p>
       </header>
@@ -534,12 +633,12 @@
     </section>
 
     <!-- ───────────── CONTACT ───────────── -->
-    <section class="section contact" id="contact" data-wp="06">
+    <section class="section contact" id="contact" data-wp="07">
       <!-- Band 1: approach. Text and actions on the left, the landing pad on the right. -->
       <div class="lp-approach">
         <div class="lp-main">
           <header class="sec-head">
-            <p class="sec-no"><span class="n">06<span class="of" aria-hidden="true">/06</span></span>Contact</p>
+            <p class="sec-no"><span class="n">07<span class="of" aria-hidden="true">/07</span></span>Contact</p>
             <h2>Reviewing Rokith&rsquo;s application?</h2>
           </header>
           <dl class="lp-data reveal">
@@ -685,6 +784,6 @@
     <p>Chennai, India</p>
   </footer>
 
-  <script src="script.js?v=20261121p"></script>
+  <script src="script.js?v=20261121r"></script>
 </body>
 </html>

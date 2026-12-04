@@ -11,3 +11,7 @@ Missing files are simply skipped.
 | `assets/drones/switchback.jpg` | Switchback |
 | `assets/drones/apex.jpg` | Apex |
 | `assets/drones/cinebot30.jpg` | Cinebot 30 |
+| `assets/skypro/logo.svg` | Skypro Hi Technologies logo in the Skypro section (replaces the typographic wordmark; shown 40px tall on the dark band, so use a light or orange logo) |
+
+The Skypro section's contact address is the `data-skypro-email` attribute on `section#skypro` in `index.html`.
+Change it there (and in the `#sky-mail` mailto, which is the no-JavaScript fallback) to use an official Skypro address.

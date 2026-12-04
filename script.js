@@ -333,6 +333,38 @@
     tryPhoto('assets/drones/agrifly.jpg', 'Agrifly, the 10-inch agricultural drone', function (img) { art.replaceWith(img); });
   })();
 
+  /* ── Skypro: the optional logo, the contact address and a light photo parallax ── */
+  (function () {
+    var sec = $('skypro');
+    if (!sec) return;
+    // optional logo: drop a file at assets/skypro/logo.svg and it replaces the typographic wordmark
+    tryPhoto('assets/skypro/logo.svg', 'Skypro Hi Technologies', function (img) { $('sky-mark').replaceChildren(img); });
+
+    // the contact button mails the address set on the section
+    var mail = $('sky-mail'), to = sec.dataset.skyproEmail;
+    if (mail && to) mail.setAttribute('href', mail.getAttribute('href').replace(/^mailto:[^?]*/, 'mailto:' + to));
+
+    // parallax: figures drift a few pixels against the scroll, transform only, and only while the band is on screen
+    var pars = Array.prototype.slice.call(sec.querySelectorAll('.sky-par')), on = false, raf = 0;
+    function drift() {
+      raf = 0;
+      var mid = innerHeight / 2;
+      pars.forEach(function (el) {
+        var r = el.parentNode.getBoundingClientRect();
+        var y = Math.max(-24, Math.min(24, (r.top + r.height / 2 - mid) * -0.06));
+        el.style.transform = 'translate3d(0, ' + f(y) + 'px, 0)';
+      });
+    }
+    function onScroll() { if (on && !raf) raf = requestAnimationFrame(drift); }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        on = en[en.length - 1].isIntersecting;
+        if (on && !reduceMotion) onScroll();
+      }).observe(sec);
+    }
+    if (!reduceMotion) addEventListener('scroll', onScroll, { passive: true });
+  })();
+
   /* ── Contact: isometric landing pad. The quad flies the approach line, touches down on the H and spools down. ── */
   (function () {
     var art = $('lp-art'), fig = art && art.closest('.lp-pad');
@@ -756,7 +788,7 @@
   (function () {
     var dlg = $('compose');
     if (!dlg || typeof dlg.showModal !== 'function') return;   // no <dialog> support: the mailto links keep working
-    var TO = 'rokithkumaar742@gmail.com';
+    var HOME = 'rokithkumaar742@gmail.com', TO = HOME, toEl = dlg.querySelector('.compose-to');
     var subj = $('compose-subject'), body = $('compose-body'), status = $('compose-status');
     var gmail = $('send-gmail'), outlook = $('send-outlook'), app = $('send-app'), copyBtn = $('send-copy');
     var opener = null, timer = 0;
@@ -775,7 +807,9 @@
       timer = setTimeout(function () { status.textContent = ''; }, 4000);
     }
     function open(link) {
-      var q = new URLSearchParams((link.getAttribute('href').split('?')[1]) || '');
+      var href = link.getAttribute('href'), q = new URLSearchParams((href.split('?')[1]) || '');
+      TO = decodeURIComponent((href.match(/^mailto:([^?]+)/) || [0, HOME])[1]);   // each link names its own address (Skypro's can differ)
+      toEl.textContent = TO;
       $('compose-code').textContent = link.dataset.code || '';
       $('compose-title').textContent = link.dataset.title || 'Email Rokith';
       subj.value = q.get('subject') || '';
