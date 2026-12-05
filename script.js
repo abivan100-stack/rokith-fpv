@@ -333,6 +333,16 @@
     tryPhoto('assets/drones/agrifly.jpg', 'Agrifly, the 10-inch agricultural drone', function (img) { art.replaceWith(img); });
   })();
 
+  /* ── NURA Robotics: optional photos. A file at assets/nura/<data-nura-photo>.jpg replaces that frame's placeholder. ── */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-nura-photo]'), function (fig) {
+    tryPhoto('assets/nura/' + fig.dataset.nuraPhoto + '.jpg', fig.dataset.alt || '', function (img) {
+      var frame = fig.querySelector('.nura-frame');
+      frame.replaceChildren(img);
+      frame.removeAttribute('aria-hidden');
+      fig.classList.add('has-photo');
+    });
+  });
+
   /* ── Skypro: the optional logo, the contact address and a light photo parallax ── */
   (function () {
     var sec = $('skypro');
